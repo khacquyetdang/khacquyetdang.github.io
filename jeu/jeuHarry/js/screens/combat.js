@@ -191,12 +191,17 @@
 
   async function tourEnnemi() {
     await attendre(300);
-    const c = C(), n = c.f.name, verbe = c.f.verb || 'attaque';
+    const c = C(), n = c.f.name;
     c.turn++;
+    // un monstre peut avoir plusieurs pouvoirs (listes fx / verb) : il en change à chaque tour
+    const attaqueCeTour = c.wind || !((c.boss || c.l.n >= 3) && c.turn % 3 === 0);
+    if (attaqueCeTour) c.nbAttaques = (c.nbAttaques || 0) + 1;
+    const choisir = v => (Array.isArray(v) ? v[((c.nbAttaques || 1) - 1) % v.length] : v);
+    const verbe = choisir(c.f.verb) || 'attaque', fx = choisir(c.f.fx);
     if (c.wind) {
       // l'attaque terrible annoncée au tour d'avant
       c.wind = false;
-      J.flash(c.f.fx);
+      J.flash(fx);
       await J.elan('ef');
       const d = toucherHeros(Math.round(c.eatk * 2.2 * hasard(.9, 1.1)));
       dire(c.shield ? `Super ! Le bouclier a bloqué l'attaque terrible : seulement ${d} dégâts.` : `Attaque terrible de ${n} ! ${d} dégâts !`);
@@ -207,7 +212,7 @@
       J.son(150, .5, 'sawtooth', .07, 80);
       dire(`${n} prépare une attaque terrible… Vite, utilise le Bouclier (flèche ←) !`);
     } else {
-      if (c.f.fx) J.flash(c.f.fx);
+      if (fx) J.flash(fx);
       await J.elan('ef');
       const d = toucherHeros(Math.round(c.eatk * hasard(.8, 1.2)));
       dire(c.shield ? `Bouclier ! ${n} ${verbe}, mais ne fait que ${d} dégâts.` : `${n} ${verbe} : ${d} dégâts.`);

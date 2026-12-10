@@ -16,5 +16,10 @@ ajouterEcran(`<section id="home" class="screen">
   <div class="strip" id="strip"></div>
 </section>`);
 
-ECRANS.home=function(){const h=H[S.hero];$('homeHero').innerHTML=heroSVG(h)+`<b>${h.name}</b>`;$('homeTr').innerHTML=trophy+` ${S.tr} trophée${S.tr>1?'s':''}`;
- $('strip').innerHTML=ordreHeros().map(h=>`<div>${heroSVG(h,!owned(h))}${owned(h)?h.name.split(' ')[0]:h.need}</div>`).join('')};
+ECRANS.home = function () {
+  const h = H[S.hero];
+  $('homeHero').innerHTML = heroSVG(h) + `<b>${h.name}</b>`;
+  $('homeTr').innerHTML = trophy + ` ${S.tr} trophée${S.tr>1?'s':''}`;
+  $('strip').innerHTML = ordreHeros().map(h =>
+    `<div>${heroSVG(h,!owned(h))}${owned(h)?h.name.split(' ')[0]:h.need}</div>`).join('')
+};

@@ -3,6 +3,7 @@
    verb = ce que fait le monstre quand il attaque ; fx = couleur du flash ('fire', 'water', 'zap'). */
 (function (J) {
   J.ENNEMIS = {
+    m7:{name:'Monstre des trois pouvoirs',img:'dessins/monstre-niveau7.png',fx:['zap','water','smoke'],verb:['lance des éclairs','crée un tsunami','souffle sa fumée'],by:'Harry'},
     fu:{name:'Démon de la fumée',img:'dessins/demon-fumee.png',fx:'smoke',verb:'souffle sa fumée',by:'Harry'},
     m1:{name:'Dragon Crache-Feu',img:'dessins/monstre-niveau1.png',fx:'fire',verb:'crache du feu',by:'Harry'},
     m2:{name:'Serpent à la queue-fouet',img:'dessins/monstre-niveau2.png',verb:'donne un coup de queue',by:'Harry'},

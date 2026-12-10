@@ -16,13 +16,14 @@ css/
   messages.css          → fenêtres de message et notifications
   sons.css              → bouton pour couper le son
 img/
-  perso-leon.png        → le dessin de Léon découpé
+  perso-leon.png        → Luffy, dessiné par Léon (découpé)
+  dieu-soleil.png       → le Dieu du Soleil, dessiné par Léon
 js/
   outils.js             → raccourcis, navigation entre écrans (show), messages, toast
   donnees.js            → sauvegarde, difficultés, 8 labyrinthes, 24 héros, règles de déblocage
   sons.js               → bruitages et musiques (fabriqués par le navigateur, sans fichier audio)
   dessins.js            → dessins SVG des héros, boss et icônes
-  dessin-perso.js       → le personnage dessiné par Léon (image découpée)
+  dessin-perso.js       → les personnages dessinés par Léon (images en texte, pour marcher sans serveur)
   generation.js         → création aléatoire d'un labyrinthe
   ecrans/
     accueil.js          → HTML + affichage de l'accueil
@@ -42,3 +43,13 @@ js/
 
 Les scripts sont des `<script>` classiques (pas des modules) pour que le jeu marche aussi en double-cliquant sur le fichier, sans serveur.
 La progression est sauvegardée dans le navigateur (`localStorage`, clé `leon-labyrinthe-v1`).
+
+## Ajouter un personnage dessiné
+
+Mettre l'image (PNG détouré) dans `img/`, la convertir en texte base64 dans `js/dessin-perso.js`,
+puis ajouter une ligne `H.push({...})` dans `js/donnees.js` (nom, PV, attaque, pouvoir, `img`).
+
+## Mise en forme du code
+
+Le code est formaté (indentation de 2 espaces) avec js-beautify. Pour reformater après une modification :
+`npx prettier --write "js/**/*.js" "css/*.css"`

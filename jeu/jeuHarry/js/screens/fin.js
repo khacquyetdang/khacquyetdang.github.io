@@ -23,7 +23,7 @@
       n < dernier ? 'Bravo !' : 'Champion !',
       n < dernier
         ? `Tu as battu ${c.f.name} ! Le niveau ${n + 1} (${J.NIVEAUX[n].lab}) est débloqué.`
-        : `Tu as gagné dans l'Arène suprême ! Tu es le CHAMPION SUPRÊME du tournoi !`,
+        : `Tu as vaincu ${c.f.name} dans ${c.l.place.toLowerCase()} ! Tu es le CHAMPION SUPRÊME du tournoi !`,
       n < dernier ? 'Niveau suivant' : 'Rejouer'
     );
   }

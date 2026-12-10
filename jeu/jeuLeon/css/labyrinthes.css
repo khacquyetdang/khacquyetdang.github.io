@@ -1,9 +1,79 @@
 /* Écran de choix du labyrinthe */
-.lab{position:relative;text-align:left;font:inherit;color:#111;border:3px solid var(--ink);border-radius:16px;background:var(--f);box-shadow:5px 5px 0 var(--ink);padding:0 0 14px;cursor:pointer;overflow:hidden;display:flex;flex-direction:column}
-.lab .lpic{background:repeating-linear-gradient(90deg,var(--w) 0 18px,color-mix(in srgb,var(--w) 80%,#000) 18px 20px);height:130px;display:grid;place-items:center;border-bottom:3px solid #111}
-.lab .lpic svg{height:110px;width:110px}
-.lab b{font:400 23px/1.1 Bangers,sans-serif;padding:10px 14px 0}.lab .sub{font-size:13px;padding:2px 14px;color:#333}
-.diff{position:absolute;top:10px;left:10px;font:400 17px Bangers,sans-serif;background:var(--d);color:#fff;border:2px solid #111;border-radius:8px;padding:0 8px}
-.done{margin:8px 14px 0;align-self:flex-start;font:400 18px Bangers,sans-serif;background:#111;color:var(--yel);border-radius:8px;padding:0 8px}
-.lab.locked{cursor:not-allowed}.lab.locked .lpic{filter:grayscale(1) brightness(.5)}
-.lock{margin:8px 14px 0;font-size:13px;color:#111;background:#fff8;border-radius:8px;padding:4px 8px}
+.lab {
+  position: relative;
+  text-align: left;
+  font: inherit;
+  color: #111;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: var(--f);
+  box-shadow: 5px 5px 0 var(--ink);
+  padding: 0 0 14px;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column
+}
+
+.lab .lpic {
+  background: repeating-linear-gradient(90deg, var(--w) 0 18px, color-mix(in srgb, var(--w) 80%, #000) 18px 20px);
+  height: 130px;
+  display: grid;
+  place-items: center;
+  border-bottom: 3px solid #111
+}
+
+.lab .lpic svg {
+  height: 110px;
+  width: 110px
+}
+
+.lab b {
+  font: 400 23px/1.1 Bangers, sans-serif;
+  padding: 10px 14px 0
+}
+
+.lab .sub {
+  font-size: 13px;
+  padding: 2px 14px;
+  color: #333
+}
+
+.diff {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font: 400 17px Bangers, sans-serif;
+  background: var(--d);
+  color: #fff;
+  border: 2px solid #111;
+  border-radius: 8px;
+  padding: 0 8px
+}
+
+.done {
+  margin: 8px 14px 0;
+  align-self: flex-start;
+  font: 400 18px Bangers, sans-serif;
+  background: #111;
+  color: var(--yel);
+  border-radius: 8px;
+  padding: 0 8px
+}
+
+.lab.locked {
+  cursor: not-allowed
+}
+
+.lab.locked .lpic {
+  filter: grayscale(1) brightness(.5)
+}
+
+.lock {
+  margin: 8px 14px 0;
+  font-size: 13px;
+  color: #111;
+  background: #fff8;
+  border-radius: 8px;
+  padding: 4px 8px
+}
