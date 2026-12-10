@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Labyrinthe des Mangas</title>
+<meta name="claude:search" content="Jeu de labyrinthe dans le navigateur, style manga, pour enfants. On explore huit labyrinthes de difficulté croissante, on ramasse des clés pour ouvrir des portes, on affronte des boss avec une jauge de timing et on gagne des trophées qui débloquent de nouveaux héros. Dessins à l'encre noire, couleurs vives, cases de bande dessinée.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+
+<!-- Styles : un fichier par écran -->
+<link rel="stylesheet" href="css/commun.css">
+<link rel="stylesheet" href="css/accueil.css">
+<link rel="stylesheet" href="css/labyrinthes.css">
+<link rel="stylesheet" href="css/heros.css">
+<link rel="stylesheet" href="css/jeu.css">
+<link rel="stylesheet" href="css/combat.css">
+<link rel="stylesheet" href="css/messages.css">
+<link rel="stylesheet" href="css/sons.css">
+</head>
+<body>
+<!-- Chaque écran ajoute lui-même son HTML depuis son fichier js/ecrans/*.js -->
+
+<!-- 1. Les bases (l'ordre compte) -->
+<script src="js/outils.js"></script>
+<script src="js/dessin-perso.js"></script>
+<script src="js/donnees.js"></script>
+<script src="js/sons.js"></script>
+<script src="js/dessins.js"></script>
+<script src="js/generation.js"></script>
+
+<!-- 2. Les écrans -->
+<script src="js/ecrans/accueil.js"></script>
+<script src="js/ecrans/labyrinthes.js"></script>
+<script src="js/ecrans/heros.js"></script>
+<script src="js/ecrans/jeu.js"></script>
+<script src="js/ecrans/combat.js"></script>
+
+<!-- 3. Démarrage -->
+<script src="js/main.js"></script>
+</body>
+</html>

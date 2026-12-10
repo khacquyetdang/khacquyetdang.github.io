@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Le Tournoi des Héros</title>
+  <meta name="claude:search" content="Jeu de combat au tour par tour pour enfant, dans le navigateur. On choisit un héros dessiné en style manga ou par un enfant, et on affronte deux ennemis puis un boss sur six niveaux, de facile à l'arène suprême. Grands boutons, flèches du clavier, barre de puissance à arrêter au bon moment, super attaque, potions et bouclier.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+
+  <!-- Styles : un fichier par écran -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/combat.css">
+  <link rel="stylesheet" href="css/fin.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Le Tournoi des Héros</h1>
+    <p>Le jeu de Harry · bats les ennemis, puis le boss !</p>
+  </header>
+
+  <main class="wrap">
+    <!-- ÉCRAN 1 : menu (choix du héros et du niveau) -->
+    <section id="menu">
+      <h2 class="step">1. Choisis ton héros</h2>
+      <div class="heroes" id="heroes"></div>
+      <h2 class="step">2. Choisis ton niveau</h2>
+      <div class="lvls" id="lvls"></div>
+      <button class="go" id="go">Combattre !</button>
+      <p class="note">Personnages inventés pour ce jeu, dans l'esprit des mangas. <button id="unlock">Débloquer tous les niveaux (parents)</button></p>
+    </section>
+
+    <!-- ÉCRAN 2 : combat -->
+    <section id="game" class="hide">
+      <div class="arena" id="arena">
+        <svg class="bgs" id="scene" viewBox="0 0 800 450" preserveAspectRatio="xMidYMax slice"></svg>
+        <div class="f idle" id="pf"></div>
+        <div class="f idle" id="ef"></div>
+        <div class="hud">
+          <div class="hp"><b id="pn"></b><div class="bar" id="pb"><i></i></div><div class="chg"><i id="pc"></i></div></div>
+          <div class="hp r"><b id="en"></b><div class="bar" id="eb"><i></i></div></div>
+        </div>
+        <div class="tag" id="tag"></div>
+      </div>
+      <div class="msg" id="msg" aria-live="polite"></div>
+      <div class="timing hide" id="timing"><i id="mark"></i></div>
+      <div class="acts">
+        <button class="a a1" id="b1"><span>Attaque</span>flèche → avancer</button>
+        <button class="a a2" id="b2"><span>Super</span>barre pleine · flèche ↑</button>
+        <button class="a a3" id="b3"><span>Soin</span>potions : <em>3</em> · flèche ↓</button>
+        <button class="a a4" id="b4"><span>Bouclier</span>flèche ← reculer</button>
+      </div>
+      <button class="quit" id="quit">Retour au menu</button>
+    </section>
+
+    <!-- ÉCRAN 3 : fin de niveau (victoire ou défaite) -->
+    <div class="ov hide" id="ov">
+      <div class="card">
+        <div id="ovpic"></div>
+        <h2 id="ovt"></h2>
+        <p id="ovp"></p>
+        <button class="go" id="ovb"></button>
+        <button class="quit" id="ovq">Menu</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Scripts classiques (pas de modules) pour que le jeu marche en double-cliquant sur index.html.
+       L'ordre compte : outils → composants → données → état → écrans → démarrage. -->
+  <script src="js/utils.js"></script>
+  <script src="js/components/sons.js"></script>
+  <script src="js/components/personnage.js"></script>
+  <script src="js/components/decor.js"></script>
+  <script src="js/components/effets.js"></script>
+  <script src="js/data/heros.js"></script>
+  <script src="js/data/ennemis.js"></script>
+  <script src="js/data/niveaux.js"></script>
+  <script src="js/etat.js"></script>
+  <script src="js/screens/menu.js"></script>
+  <script src="js/screens/combat.js"></script>
+  <script src="js/screens/fin.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

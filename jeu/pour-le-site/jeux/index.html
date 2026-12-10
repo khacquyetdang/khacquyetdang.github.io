@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jeux codés avec mes enfants</title>
+<meta name="description" content="Deux jeux de navigateur imaginés et dessinés par Harry et Léon, codés avec l'aide d'une IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#111,#f4f4f4);--paper:light-dark(#fff,#1f1f1f);--dot:light-dark(#0000001a,#ffffff14);--mut:light-dark(#555,#aaa);--yel:#ffd400;--red:#ff3b3b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(var(--dot) 1.2px,transparent 1.6px) 0 0/11px 11px,var(--bg);color:var(--ink);font:600 17px/1.55 Nunito,system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px)}
+h1{font:400 clamp(42px,7vw,72px)/1 Bangers,Impact,sans-serif;letter-spacing:.03em;margin:0 0 14px}
+h1 span{display:inline-block;background:var(--red);color:#fff;padding:2px 14px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transform:rotate(-1.5deg)}
+.intro{max-width:62ch;margin:18px 0 32px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+.game{display:flex;flex-direction:column;color:inherit;text-decoration:none;background:var(--paper);border:4px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink);overflow:hidden;transition:transform .15s}
+.game:hover,.game:focus-visible{transform:translate(-3px,-3px);outline:none}
+.game img{width:100%;aspect-ratio:11/7;object-fit:cover;object-position:top;border-bottom:4px solid var(--ink);display:block}
+.game div{padding:16px 20px 20px}
+.game h2{font:400 32px/1.05 Bangers,Impact,sans-serif;letter-spacing:.03em;margin:0 0 6px}
+.game p{margin:0 0 14px}
+.play{display:inline-block;font:400 24px Bangers,Impact,sans-serif;letter-spacing:.03em;background:var(--yel);color:#111;border:3px solid var(--ink);border-radius:12px;padding:4px 20px;box-shadow:3px 3px 0 var(--ink)}
+.meta{font-size:14px;color:var(--mut)}
+footer{margin-top:40px;font-size:14px;color:var(--mut)}
+footer a{color:inherit}
+@media (prefers-reduced-motion:reduce){.game{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Jeux codés<br><span>avec mes enfants</span></h1>
+  <p class="intro">Les enfants ont tout imaginé : les règles, les niveaux, les monstres, et ils ont dessiné leurs propres personnages sur papier. J'ai écrit le code avec une IA, puis on a testé et corrigé ensemble. Les jeux marchent dans le navigateur, sur ordinateur comme sur tablette.</p>
+
+  <section class="games">
+    <a class="game" href="harry/">
+      <img src="apercu-harry.jpg" alt="Écran de choix du héros du Tournoi des Héros, avec les personnages dessinés par Harry">
+      <div>
+        <h2>Le Tournoi des Héros</h2>
+        <p>Le jeu de Harry. Choisis un héros, puis bats deux ennemis et un boss dans chacun des 6 niveaux. Il faut arrêter la barre de puissance au bon moment.</p>
+        <span class="play">Jouer</span>
+        <p class="meta" style="margin:12px 0 0">Combat au tour par tour · héros et monstres dessinés par Harry</p>
+      </div>
+    </a>
+    <a class="game" href="leon/">
+      <img src="apercu-leon.jpg" alt="Écran d'accueil d'Échapper au Labyrinthe des Mangas">
+      <div>
+        <h2>Échapper au Labyrinthe des Mangas</h2>
+        <p>Le jeu de Léon. Explore 8 labyrinthes, trouve les clés, ouvre les portes et bats les boss pour gagner des trophées et débloquer 25 héros.</p>
+        <span class="play">Jouer</span>
+        <p class="meta" style="margin:12px 0 0">Labyrinthe et combats · de Facile à Impossible · un héros dessiné par Léon</p>
+      </div>
+    </a>
+  </section>
+
+  <footer>La progression est enregistrée dans le navigateur de chaque joueur. Le code de chaque jeu est dans ce dépôt, avec un README qui explique comment il est organisé.</footer>
+</main>
+</body>
+</html>

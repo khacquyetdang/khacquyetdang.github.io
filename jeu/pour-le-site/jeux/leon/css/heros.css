@@ -1,0 +1,6 @@
+/* Écran de choix du héros */
+.hcard{font:inherit;color:var(--ink);text-align:center;border:3px solid var(--ink);border-radius:14px;background:var(--paper);box-shadow:4px 4px 0 var(--ink);padding:10px;cursor:pointer}
+.hcard svg{width:100px;height:100px}.hcard b{display:block;font:400 22px Bangers,sans-serif}.hcard .st{font-size:13px}
+.hcard.sel{background:var(--yel);color:#111}.hcard.sel::after{content:"Choisi";display:block;font:400 18px Bangers,sans-serif;color:var(--red)}
+.hcard.locked{cursor:not-allowed;opacity:.85}
+#heroGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}

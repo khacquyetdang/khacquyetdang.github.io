@@ -1,0 +1,7 @@
+/* Écran de fin : victoire / défaite */
+.ov{position:fixed;inset:0;background:#0a0620e0;display:grid;place-items:center;padding:20px;z-index:9}
+.card{background:var(--panel);border:5px solid var(--y);border-radius:24px;padding:22px;text-align:center;max-width:460px;width:100%}
+.card h2{font-size:clamp(44px,9vw,66px);margin:0;line-height:1;color:var(--y);text-shadow:3px 3px 0 var(--r)}
+.card svg{width:140px;height:170px;overflow:visible}
+.card p{font-weight:800}
+.card .go{font-size:32px;padding:8px 34px;margin-top:8px}

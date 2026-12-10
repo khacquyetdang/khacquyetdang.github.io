@@ -1,0 +1,21 @@
+/* Styles communs à tous les écrans : couleurs, polices, boutons, barre de titre */
+/* VOICE: énergique, case de manga, fait pour un enfant de 9 ans
+   IDEA: une page de manga imprimée : encre noire, trame de points, bulles
+   PICTURE: le jeu lui-même (labyrinthe, héros, boss dessinés en SVG)
+   COLOUR+TYPE: papier blanc / nuit, encre, jaune #ffd400 + rouge #ff3b3b ; Bangers + Nunito
+   LAYOUT: un écran à la fois, colonne centrée, commandes tactiles sous le labyrinthe */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#111,#f4f4f4);--paper:light-dark(#fff,#1f1f1f);--dot:light-dark(#0000001a,#ffffff14);--yel:#ffd400;--red:#ff3b3b;--mut:light-dark(#555,#aaa)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(var(--dot) 1.2px,transparent 1.6px) 0 0/11px 11px,var(--bg);color:var(--ink);font:600 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,.btn,.big-t{font-family:Bangers,Impact,sans-serif;letter-spacing:.03em;font-weight:400}
+.btn{font-size:24px;border:3px solid var(--ink);background:var(--yel);color:#111;padding:8px 22px;border-radius:12px;box-shadow:4px 4px 0 var(--ink);min-height:48px;cursor:pointer}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.alt{background:var(--paper);color:var(--ink)}.btn.red{background:var(--red);color:#fff}.btn.sm{font-size:19px;padding:4px 14px;min-height:44px}
+button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.screen{max-width:1100px;margin:0 auto;padding:clamp(14px,3vw,32px) max(4vw,12px)}.screen[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-bottom:18px}.bar h2{font-size:clamp(32px,5vw,46px);margin:0;line-height:1;flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;font:400 24px Bangers,sans-serif;border:3px solid var(--ink);border-radius:30px;padding:2px 14px;background:var(--paper)}.pill svg{width:24px;height:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.sm{font-size:14px;color:var(--mut)}
