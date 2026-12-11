@@ -1,5 +1,0 @@
-/* Bouton pour couper / remettre le son (en bas à droite, sur tous les écrans) */
-#sonBtn{position:fixed;right:14px;bottom:14px;z-index:40;width:52px;height:52px;border-radius:50%;border:3px solid var(--ink);background:var(--yel);color:#111;box-shadow:3px 3px 0 var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
-#sonBtn svg{width:26px;height:26px}
-#sonBtn.off{background:var(--paper);color:var(--ink)}
-#sonBtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
