@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Échappe aux pensées de LKH</title>
+<meta name="claude:search" content="Jeu d'arcade pour enfants vu du dessus : on vole des œufs dans six zones gardées par des poursuiveurs dessinés au crayon, puis on les ramène à sa base pour gagner des LK. On s'entraîne sur un tapis de course pour gagner de la vitesse et on achète des auras lumineuses chez le marchand. Ressemble aux jeux de collection et de vitesse type Roblox.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Écran de jeu -->
+<canvas id="c"></canvas>
+
+<!-- HUD : argent, vitesse, revenus -->
+<div id="hud">
+  <div class="pill"><div id="money">0 LK</div><div id="spd">⚡ 0</div><div id="rate">+0 LK/s</div></div>
+  <div id="btns"><button id="bMenu">☰</button></div>
+</div>
+<div id="toast"></div>
+
+<!-- Panneau du tapis de course (visible quand on est dessus) -->
+<div id="tapisPanel">
+  <div id="tapisTxt"></div>
+  <button id="bUp">Améliorer</button>
+</div>
+
+<!-- Écran titre / règles -->
+<div class="overlay show" id="title"><div class="box">
+  <h1>Échappe aux pensées<br>de LKH</h1>
+  <div class="parade" id="parade"></div>
+  <div class="rules">
+    🥚 <b>Le but :</b> voler les œufs et échapper aux poursuiveurs ! Il y a 6 zones, chacune avec son poursuiveur.<br>
+    🏃 Monte sur le <b>tapis de course</b> de ta base : ta vitesse augmente. 1 de vitesse = 1 niveau de vitesse. Plus tu es rapide, plus tu peux aller loin.<br>
+    💰 Ramène les œufs dans ta base pour gagner des <b>LK</b>. Ils rapportent aussi des LK tout seuls. Quand ta base est pleine, l'œuf le plus nul part.<br>
+    ✨ Le <b>marchand</b> de ta base vend des auras lumineuses qui donnent de la vitesse.<br>
+    🎮 Flèches / ZQSD, ou glisse le doigt sur l'écran.
+  </div>
+  <p><button id="bPlay" class="big">▶ Jouer</button></p>
+  <div class="small">Dessins et idées : L, K et H</div>
+</div></div>
+
+<!-- Écran du marchand d'auras -->
+<div class="overlay" id="shop"><div class="box">
+  <button class="close" data-close>✖</button>
+  <h2>✨ Le marchand d'auras</h2>
+  <div class="small">Une aura lumineuse te donne de la vitesse en plus. Tu peux en porter une à la fois.</div>
+  <div class="grid" id="auraGrid"></div>
+</div></div>
+
+<!-- Écran menu / collection -->
+<div class="overlay" id="menu"><div class="box">
+  <button class="close" data-close>✖</button>
+  <h2>☰ Menu</h2>
+  <div class="rules" id="collection"></div>
+  <p><button id="bHelp">❓ Les règles</button> <button id="bReset" class="danger">🗑 Recommencer à zéro</button></p>
+</div></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
