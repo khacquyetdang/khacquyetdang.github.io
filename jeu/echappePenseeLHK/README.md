@@ -1,3 +1,5 @@
+Jeu créer par Léon/Kanamé et Harry
+
 # Échappe aux pensées de LKH
 
 Jeu imaginé et dessiné par trois enfants (L, K et H) : voler les œufs, échapper aux poursuiveurs, s'entraîner sur le tapis de course et acheter des auras.
