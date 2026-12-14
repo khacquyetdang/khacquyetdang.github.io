@@ -25,7 +25,13 @@ button.danger { background: #ff8a80; }
 
 /* ---------- Bouton épée ---------- */
 #bAttack { position: fixed; right: 18px; bottom: 46px; z-index: 4; display: none;
-  width: 72px; height: 72px; border-radius: 50%; font-size: 34px; padding: 0; background: #ff7043; }
+  width: 72px; height: 72px; border-radius: 50%; font-size: 34px; padding: 0; background: #ff7043; line-height: 1; }
+#bAttack .kbd { display: none; }
+/* Ordinateur : rappel des touches sous le bouton */
+@media (pointer: fine) {
+  #bAttack { width: 84px; height: 84px; }
+  #bAttack .kbd { display: block; font-size: 11px; margin-top: 4px; }
+}
 
 /* ---------- Panneau du tapis ---------- */
 #tapisPanel { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 4; display: none; max-width: 94vw;

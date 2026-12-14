@@ -1,8 +1,11 @@
-// Clavier (flèches / ZQSD) et joystick tactile
+// Clavier, souris et tactile
+//  - bouger : flèches / ZQSD, ou glisser le doigt (tactile)
+//  - frapper : Espace, E, F, Entrée, clic de souris sur le jeu, ou bouton ⚔️
 const keys = {};
 let joy = null;
 
-let attackAsked = false; // touche Espace ou bouton ⚔️
+let attackAsked = false;
+const ATTACK_KEYS = [' ', 'e', 'f', 'enter'];
 
 export const getJoy = () => joy;
 export function consumeAttack() { const a = attackAsked; attackAsked = false; return a; }
@@ -10,13 +13,21 @@ export const clearJoy = () => { joy = null; };
 
 export function initInput(cv) {
   addEventListener('keydown', e => {
-    keys[e.key.toLowerCase()] = true;
-    if (e.key === ' ' && !e.repeat) { attackAsked = true; e.preventDefault(); }
+    const k = e.key.toLowerCase();
+    keys[k] = true;
+    if (ATTACK_KEYS.includes(k)) {
+      e.preventDefault(); // évite que Espace / Entrée « clique » sur un bouton
+      if (!e.repeat) attackAsked = true;
+    }
     if (e.key.startsWith('Arrow')) e.preventDefault();
   });
-  document.getElementById('bAttack').addEventListener('pointerdown', e => { e.preventDefault(); attackAsked = true; });
   addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
-  cv.addEventListener('pointerdown', e => { joy = { id: e.pointerId, ox: e.clientX, oy: e.clientY, dx: 0, dy: 0 }; cv.setPointerCapture(e.pointerId); });
+  document.getElementById('bAttack').addEventListener('pointerdown', e => { e.preventDefault(); attackAsked = true; });
+  cv.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse') { attackAsked = true; return; } // ordinateur : un clic = un coup
+    joy = { id: e.pointerId, ox: e.clientX, oy: e.clientY, dx: 0, dy: 0 };
+    cv.setPointerCapture(e.pointerId);
+  });
   cv.addEventListener('pointermove', e => { if (joy && e.pointerId === joy.id) { joy.dx = e.clientX - joy.ox; joy.dy = e.clientY - joy.oy; } });
   const end = e => { if (joy && e.pointerId === joy.id) joy = null; };
   cv.addEventListener('pointerup', end);
