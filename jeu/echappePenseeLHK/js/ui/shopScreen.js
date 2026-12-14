@@ -41,7 +41,8 @@ function buyAura(a) {
 // ---------- Épées (à acheter dans l'ordre, LV1 puis LV2...) ----------
 function swordCard(s, i) {
   const lv = i + 1, stats = swordStats(lv);
-  const info = 'LV' + lv + ' · étourdit ' + stats.stun.toFixed(1).replace('.', ',') + ' s';
+  const info = 'LV' + lv + ' · repousse · étourdit ' + stats.stun.toFixed(1).replace('.', ',') + ' s<br>' +
+    (stats.dmg ? '⚔️ ' + stats.dmg + ' dégât' + (stats.dmg > 1 ? 's' : '') + ' par coup' : 'Ne peut pas tuer');
   const b = st.sword >= lv ? button(st.sword === lv ? '✔ En main' : '✔ Achetée', true)
     : st.sword === lv - 1 ? button(fmt(s.price) + ' LK', st.money < s.price, () => buySword(s, lv))
     : button('🔒 LV' + (lv - 1) + ' d\'abord', true);

@@ -1,5 +1,5 @@
 // Le monde : joueur, œufs, poursuiveurs, effets
-import { ZONES, RAR, BASEW, ZW, WH, zoneX, SPAWN } from './config.js';
+import { ZONES, RAR, BASEW, ZW, WH, zoneX, SPAWN, CHASER_HP } from './config.js';
 import { rnd } from './utils.js';
 
 export const player = { x: SPAWN.x, y: SPAWN.y, carry: [], inv: 0, face: 1, bob: 0 };
@@ -29,6 +29,7 @@ export function initWorld() {
     for (let j = 0; j < 3; j++) world.chasers.push({
       zi: i, x: zoneX(i) + rnd(300, ZW - 80), y: rnd(100, WH - 80),
       a: Math.random() * 7, t: 0, chase: false, face: 1, size: 40 + i * 4,
+      hp: CHASER_HP[i], kx: 0, ky: 0, stun: 0, dead: 0,
     });
   });
 }

@@ -1,5 +1,5 @@
 // Les règles du jeu, à chaque image
-import { ZONES, RAR, BASEW, WH, ZW, WORLDW, SLOTS, TAPIS, SHOP, SWORDS, zoneX, px, tapisGain, swordStats } from './config.js';
+import { ZONES, RAR, BASEW, WH, ZW, WORLDW, SLOTS, TAPIS, SHOP, CHASER_HP, RESPAWN, zoneX, px, tapisGain, swordStats } from './config.js';
 import { st, save, totalSpd, income } from './state.js';
 import { player, world, zoneOf, spawnEgg, burst, addFloat, resetPlayer, updateEffects } from './world.js';
 import { inputVec, consumeAttack } from './input.js';
@@ -104,17 +104,52 @@ function updateSword(dt) {
   swordCd = s.cooldown; player.swing = .3;
   let hits = 0;
   for (const c of world.chasers) {
-    if (Math.hypot(c.x - player.x, c.y - player.y) > s.range + c.size) continue;
-    c.stun = s.stun; c.chase = false; hits++;
+    if (c.dead > 0) continue;
+    const dx = c.x - player.x, dy = c.y - player.y, d = Math.hypot(dx, dy) || 1;
+    if (d > s.range + c.size) continue;
+    hits++;
+    // repoussé : il glisse loin de toi (4 = la glissade dure environ 1/4 de seconde)
+    c.kx = dx / d * s.push * 4; c.ky = dy / d * s.push * 4;
+    c.stun = s.stun; c.chase = false;
     burst(c.x, c.y, '#ffeb3b', 16);
-    addFloat(c.x, c.y - c.size - 20, '💫 Étourdi !', '#e65100', 1);
+    if (s.dmg > 0) {
+      c.hp -= s.dmg;
+      addFloat(c.x, c.y - c.size - 20, '-' + s.dmg + ' ❤️', '#c62828', 1);
+      if (c.hp <= 0) knockOut(c);
+    } else {
+      addFloat(c.x, c.y - c.size - 20, '💫 Étourdi !', '#e65100', 1);
+    }
   }
   if (!hits) addFloat(player.x, player.y - 50, 'Raté !', '#757575', .7);
+}
+
+// Poursuiveur KO : il disparaît puis revient plus tard, loin de toi
+function knockOut(c) {
+  c.dead = RESPAWN; c.stun = 0; c.kx = c.ky = 0;
+  burst(c.x, c.y, '#ff5722', 40); world.shake = .25;
+  addFloat(c.x, c.y - 30, '💥 KO !', '#d84315', 1.6);
+  toast('💥 ' + ZONES[c.zi].cn + ' est KO ! Il revient dans ' + RESPAWN + ' s', 2);
+}
+function respawn(c) {
+  c.hp = CHASER_HP[c.zi];
+  const left = player.x - zoneX(c.zi) > ZW / 2; // réapparaît du côté opposé au joueur
+  c.x = zoneX(c.zi) + (left ? rnd(150, 400) : rnd(ZW - 400, ZW - 80));
+  c.y = rnd(100, WH - 80);
+  burst(c.x, c.y, '#9c27b0', 20);
 }
 
 // Poursuiveurs : ils se promènent, et foncent sur toi s'ils te voient
 function updateChasers(dt, pz) {
   for (const c of world.chasers) {
+    if (c.dead > 0) { c.dead -= dt; if (c.dead <= 0) respawn(c); continue; }
+    // glissade quand il est repoussé
+    if (c.kx || c.ky) {
+      c.x += c.kx * dt; c.y += c.ky * dt;
+      c.kx *= Math.pow(.02, dt); c.ky *= Math.pow(.02, dt);
+      if (Math.hypot(c.kx, c.ky) < 20) c.kx = c.ky = 0;
+      c.x = Math.max(zoneX(c.zi) + 60, Math.min(zoneX(c.zi) + ZW - 40, c.x));
+      c.y = Math.max(60, Math.min(WH - 40, c.y));
+    }
     if (c.stun > 0) { c.stun -= dt; continue; } // étourdi : ne bouge pas, n'attrape pas
     const z = ZONES[c.zi], dx = player.x - c.x, dy = player.y - c.y, d = Math.hypot(dx, dy);
     c.chase = pz === c.zi && player.inv <= 0 && d < (c.chase ? 520 : 260);

@@ -67,21 +67,28 @@ export const SHOP = { x: 575, y: 470 };
 export const SPAWN = { x: 250, y: 360 };
 
 // Épées de Léon (vendues par le marchand, à acheter dans l'ordre)
-// Une épée étourdit les poursuiveurs proches : plus le niveau est haut, plus ça porte loin et longtemps.
+// Chaque coup repousse et étourdit le poursuiveur.
+// dmg = dégâts par coup (0 = ne peut pas tuer). Quand ses points de vie tombent à 0, le poursuiveur est KO.
 export const SWORDS = [
-  { k: 's1',  n: 'Épée de bois',                 price: 1 },
-  { k: 's2',  n: 'Poignard en glace',            price: 100 },
-  { k: 's3',  n: 'Épée son',                     price: 500 },
-  { k: 's4',  n: 'Épée vent',                    price: 1e3 },
-  { k: 's5',  n: 'Épée du tremblement',          price: 5e3 },
-  { k: 's6',  n: 'Épée lasso',                   price: 5e5 },
-  { k: 's7',  n: 'Le 3ᵉ sabre maudit',           price: 1e9 },
-  { k: 's8',  n: 'Sabre de l\'éclair',           price: 5e11 },
-  { k: 's9',  n: 'Katana du soleil',             price: 9.99e11 },
-  { k: 's10', n: 'Le glaive de feu et de rubis', price: 1e12 },
+  { k: 's1',  n: 'Épée de bois',                 price: 1,       dmg: 0 },
+  { k: 's2',  n: 'Poignard en glace',            price: 100,     dmg: 0 },
+  { k: 's3',  n: 'Épée son',                     price: 500,     dmg: 0 },
+  { k: 's4',  n: 'Épée vent',                    price: 1e3,     dmg: 1 },
+  { k: 's5',  n: 'Épée du tremblement',          price: 5e3,     dmg: 1 },
+  { k: 's6',  n: 'Épée lasso',                   price: 5e5,     dmg: 2 },
+  { k: 's7',  n: 'Le 3ᵉ sabre maudit',           price: 1e9,     dmg: 3 },
+  { k: 's8',  n: 'Sabre de l\'éclair',           price: 5e11,    dmg: 4 },
+  { k: 's9',  n: 'Katana du soleil',             price: 9.99e11, dmg: 5 },
+  { k: 's10', n: 'Le glaive de feu et de rubis', price: 1e12,    dmg: 10 },
 ];
 export const swordStats = lv => ({
   range: 90 + lv * 14,         // portée du coup
   stun: 0.8 + lv * 0.45,       // secondes où le poursuiveur est étourdi
+  push: 160 + lv * 30,         // distance où il est repoussé
+  dmg: SWORDS[lv - 1].dmg,     // dégâts
   cooldown: 1.2,               // secondes entre deux coups
 });
+
+// Points de vie des poursuiveurs (zone 1 à 6) et temps avant qu'un poursuiveur KO revienne
+export const CHASER_HP = [3, 4, 5, 6, 8, 10];
+export const RESPAWN = 10;

@@ -1,7 +1,7 @@
 // Œufs, poursuiveurs, joueur (avec son aura) et effets
 import { ctx } from './canvas.js';
 import { drawSprite, drawEggIcon, rarCol } from './sprites.js';
-import { ZONES, SWORDS, swordStats } from '../config.js';
+import { ZONES, SWORDS, CHASER_HP, swordStats } from '../config.js';
 import { st, auraDef } from '../state.js';
 import { player, world } from '../world.js';
 import { rnd } from '../utils.js';
@@ -18,8 +18,20 @@ export function drawEgg(e, now) {
   drawEggIcon(e.d.k, e.x, e.y + bob, 40);
 }
 
+// Barre de vie (seulement quand il a été blessé)
+function drawHpBar(c, y) {
+  const max = CHASER_HP[c.zi];
+  if (c.hp >= max) return;
+  const w = c.size * 1.6, bx = c.x - w / 2, by = y - c.size - 34;
+  ctx.fillStyle = '#2b2140'; ctx.fillRect(bx - 2, by - 2, w + 4, 12);
+  ctx.fillStyle = '#ef9a9a'; ctx.fillRect(bx, by, w, 8);
+  ctx.fillStyle = '#e53935'; ctx.fillRect(bx, by, w * c.hp / max, 8);
+}
+
 export function drawChaser(c, now) {
+  if (c.dead > 0) return; // KO : invisible jusqu'à son retour
   const z = ZONES[c.zi], s = c.size, y = c.y + Math.sin(now * 8 + c.x * .01) * 3;
+  drawHpBar(c, y);
   ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.beginPath(); ctx.ellipse(c.x, c.y + s * .95, s * .8, s * .22, 0, 0, 7); ctx.fill();
   ctx.fillStyle = '#fff'; ctx.strokeStyle = c.chase ? '#e53935' : '#2b2140'; ctx.lineWidth = c.chase ? 6 : 4;
   ctx.beginPath(); ctx.arc(c.x, y, s, 0, 7); ctx.fill(); ctx.stroke();
