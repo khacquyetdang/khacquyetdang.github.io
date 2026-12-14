@@ -1,7 +1,7 @@
 // Écran menu : collection d'œufs, règles, recommencer
 import { $, fmt } from '../utils.js';
 import { ZONES, RAR } from '../config.js';
-import { st, resetSave } from '../state.js';
+import { st, save, saveInfo, resetSave } from '../state.js';
 import { resetPlayer } from '../world.js';
 import { openScreen, closeScreens } from './screens.js';
 import { refreshHud } from './hud.js';
@@ -22,8 +22,15 @@ function reset() {
   resetSave(); resetPlayer(); closeScreens(); refreshHud();
 }
 
+function renderSaveLine() {
+  save();
+  $('menuSave').textContent = saveInfo.ok
+    ? '💾 Partie sauvegardée automatiquement dans ce navigateur. Tu peux fermer et revenir quand tu veux.'
+    : '⚠️ Ce navigateur ne garde pas la sauvegarde (navigation privée ?)';
+}
+
 export function initMenuScreen() {
-  $('bMenu').onclick = () => { renderCollection(); openScreen('menu'); };
+  $('bMenu').onclick = () => { renderSaveLine(); renderCollection(); openScreen('menu'); };
   $('bHelp').onclick = () => openScreen('title');
   $('bReset').onclick = reset;
 }
