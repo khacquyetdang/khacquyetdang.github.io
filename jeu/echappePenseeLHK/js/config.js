@@ -63,7 +63,7 @@ export const px = s => Math.min(760, 150 + 45 * Math.log10(1 + s)); // vitesse -
 export const WORLDW = BASEW + ZW * ZONES.length;
 export const zoneX = i => BASEW + i * ZW;
 export const TAPIS = { x: 70, y: 430, w: 330, h: 120 };
-export const SHOP = { x: 575, y: 470 };
+export const SHOP = { x: 235, y: 645 }; // en bas à gauche, loin de l'entrée de la base
 export const SPAWN = { x: 250, y: 360 };
 
 // Épées de Léon (vendues par le marchand, à acheter dans l'ordre)

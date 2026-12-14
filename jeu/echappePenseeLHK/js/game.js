@@ -66,8 +66,8 @@ function updateTapis(dt, moving) {
 // Le marchand ne sort pas de la base : on va le voir
 function updateShop() {
   const d = Math.hypot(player.x - SHOP.x, player.y - SHOP.y);
-  if (d < 85 && !nearShop) { nearShop = true; openShop(); }
-  if (d > 140) nearShop = false;
+  if (d < 70 && !nearShop) { nearShop = true; openShop(); }
+  if (d > 130) nearShop = false;
 }
 
 function warnOnZoneChange(pz) {

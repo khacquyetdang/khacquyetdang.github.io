@@ -45,7 +45,7 @@ function drawMerchant(now) {
   ctx.fillStyle = '#ffeb3b'; ctx.beginPath(); ctx.arc(mx + 6, my - 62, 6, 0, 7); ctx.fill();
   ctx.fillStyle = '#2b2140'; ctx.beginPath(); ctx.arc(mx - 9, my - 2, 3, 0, 7); ctx.arc(mx + 9, my - 2, 3, 0, 7); ctx.fill();
   ctx.beginPath(); ctx.arc(mx, my + 7, 8, .2, Math.PI - .2); ctx.stroke();
-  ctx.font = 'bold 15px sans-serif'; ctx.fillText('Le marchand', mx, my + 118);
+  ctx.font = 'bold 15px sans-serif'; ctx.fillText('Le marchand', mx, my + 112);
 }
 
 export function drawBase(now) {
