@@ -2,7 +2,8 @@
 import { AURAS, PASSIVE } from './config.js';
 
 const KEY = 'lkh2-save';
-const fresh = () => ({ money: 0, spd: 0, lvl: 1, auras: [], aura: null, slots: [], seen: {} });
+// sword = niveau de la meilleure épée achetée (0 = pas d'épée)
+const fresh = () => ({ money: 0, spd: 0, lvl: 1, auras: [], aura: null, sword: 0, slots: [], seen: {} });
 
 export const st = fresh();
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) Object.assign(st, s); } catch (e) {}

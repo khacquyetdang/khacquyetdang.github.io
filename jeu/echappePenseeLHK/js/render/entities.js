@@ -1,8 +1,8 @@
 // Œufs, poursuiveurs, joueur (avec son aura) et effets
 import { ctx } from './canvas.js';
 import { drawSprite, drawEggIcon, rarCol } from './sprites.js';
-import { ZONES } from '../config.js';
-import { auraDef } from '../state.js';
+import { ZONES, SWORDS, swordStats } from '../config.js';
+import { st, auraDef } from '../state.js';
 import { player, world } from '../world.js';
 import { rnd } from '../utils.js';
 
@@ -24,7 +24,10 @@ export function drawChaser(c, now) {
   ctx.fillStyle = '#fff'; ctx.strokeStyle = c.chase ? '#e53935' : '#2b2140'; ctx.lineWidth = c.chase ? 6 : 4;
   ctx.beginPath(); ctx.arc(c.x, y, s, 0, 7); ctx.fill(); ctx.stroke();
   ctx.save(); ctx.translate(c.x, y); ctx.scale(c.face, 1); drawSprite(z.chaser, 0, 0, s * 1.8); ctx.restore();
-  if (c.chase) {
+  if (c.stun > 0) { // étoiles qui tournent au-dessus de la tête
+    ctx.fillStyle = '#ffc107'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (let i = 0; i < 3; i++) { const a = now * 5 + i * 2.1; ctx.fillText('★', c.x + Math.cos(a) * s * .7, y - s - 8 + Math.sin(a) * 6); }
+  } else if (c.chase) {
     ctx.fillStyle = '#e53935'; ctx.font = 'bold 30px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('!', c.x, y - s - 18);
   }
@@ -53,6 +56,23 @@ function drawAura(x, y, now) {
   ctx.restore();
 }
 
+// L'épée dans la main, qui tourne pendant un coup
+function drawSword(x, y) {
+  const sw = SWORDS[st.sword - 1], f = player.face, swing = player.swing || 0;
+  if (swing > 0) { // trace du coup
+    const r = swordStats(st.sword).range;
+    ctx.save(); ctx.globalAlpha = swing * 2; ctx.strokeStyle = '#fff'; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.arc(x, y, r * .8, -1.2, 1.2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y, r * .8, Math.PI - 1.2, Math.PI + 1.2); ctx.stroke(); ctx.restore();
+  }
+  ctx.save();
+  ctx.translate(x + f * 36, y + 4);
+  ctx.scale(f, 1);
+  ctx.rotate(swing > 0 ? (0.3 - swing) * 10 : 0.3);
+  drawSprite(sw.k, 0, -18, 58);
+  ctx.restore();
+}
+
 export function drawPlayer(now) {
   const x = player.x, y = player.y + Math.sin(player.bob) * 3;
   if (player.inv > 0 && Math.floor(now * 10) % 2) return; // clignote après une capture
@@ -64,6 +84,7 @@ export function drawPlayer(now) {
   ctx.fillStyle = '#2b2140'; ctx.fillRect(x - 24, y - 12, 48, 10);
   ctx.beginPath(); ctx.arc(x - 10, y - 7, 3, 0, 7); ctx.arc(x + 10, y - 7, 3, 0, 7); ctx.fillStyle = '#fff'; ctx.fill();
   ctx.beginPath(); ctx.arc(x, y + 6, 10, .2, Math.PI - .2); ctx.stroke();
+  if (st.sword) drawSword(x, y);
   for (const d of player.carry) { // l'œuf porté au-dessus de la tête
     const ey = y - 58 + Math.sin(now * 6) * 3;
     ctx.fillStyle = '#fff'; ctx.strokeStyle = rarCol(d.r, now); ctx.lineWidth = 3;

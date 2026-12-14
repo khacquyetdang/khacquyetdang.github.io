@@ -23,6 +23,10 @@ button.danger { background: #ff8a80; }
 #toast { position: fixed; left: 50%; top: 84px; transform: translateX(-50%); z-index: 5; display: none; max-width: 90vw;
   background: #fff; border: 3px solid #2b2140; border-radius: 14px; padding: 6px 14px; font-weight: bold; text-align: center; }
 
+/* ---------- Bouton épée ---------- */
+#bAttack { position: fixed; right: 18px; bottom: 46px; z-index: 4; display: none;
+  width: 72px; height: 72px; border-radius: 50%; font-size: 34px; padding: 0; background: #ff7043; }
+
 /* ---------- Panneau du tapis ---------- */
 #tapisPanel { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 4; display: none; max-width: 94vw;
   background: #fff; border: 3px solid #2b2140; border-radius: 16px; padding: 8px 12px; box-shadow: 0 3px 0 #2b2140; font-weight: bold; text-align: center; }
@@ -34,6 +38,7 @@ button.danger { background: #ff8a80; }
 .box { width: 100%; max-width: 680px; max-height: 92vh; overflow: auto; padding: 16px;
   background: #fffaf0; border: 4px solid #2b2140; border-radius: 22px; box-shadow: 0 6px 0 #2b2140; }
 .box h2 { margin: 0 0 8px; font-size: 24px; }
+.box h3 { margin: 14px 0 2px; font-size: 19px; }
 .close { float: right; }
 .rules { text-align: left; font-size: 15px; background: #fff; border-radius: 14px; padding: 8px 12px; border: 2px dashed #2b2140; }
 

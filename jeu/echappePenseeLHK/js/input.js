@@ -2,11 +2,19 @@
 const keys = {};
 let joy = null;
 
+let attackAsked = false; // touche Espace ou bouton ⚔️
+
 export const getJoy = () => joy;
+export function consumeAttack() { const a = attackAsked; attackAsked = false; return a; }
 export const clearJoy = () => { joy = null; };
 
 export function initInput(cv) {
-  addEventListener('keydown', e => { keys[e.key.toLowerCase()] = true; if (e.key.startsWith('Arrow')) e.preventDefault(); });
+  addEventListener('keydown', e => {
+    keys[e.key.toLowerCase()] = true;
+    if (e.key === ' ' && !e.repeat) { attackAsked = true; e.preventDefault(); }
+    if (e.key.startsWith('Arrow')) e.preventDefault();
+  });
+  document.getElementById('bAttack').addEventListener('pointerdown', e => { e.preventDefault(); attackAsked = true; });
   addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
   cv.addEventListener('pointerdown', e => { joy = { id: e.pointerId, ox: e.clientX, oy: e.clientY, dx: 0, dy: 0 }; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', e => { if (joy && e.pointerId === joy.id) { joy.dx = e.clientX - joy.ox; joy.dy = e.clientY - joy.oy; } });

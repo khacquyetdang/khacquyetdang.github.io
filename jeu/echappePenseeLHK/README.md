@@ -24,6 +24,7 @@ assets/
   persos/             les 6 poursuiveurs dessinés
   oeufs/              les œufs dessinés
   auras/              les auras coloriées
+  epees/              les 10 épées de Léon (s1 = LV1 ... s10 = LV10)
 js/
   main.js             point d'entrée + boucle du jeu
   config.js           TOUS les réglages : zones, œufs, prix, auras, formules du tapis

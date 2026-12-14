@@ -18,6 +18,9 @@
 </div>
 <div id="toast"></div>
 
+<!-- Bouton pour frapper avec l'épée (tactile) -->
+<button id="bAttack" aria-label="Frapper avec l'épée">⚔️</button>
+
 <!-- Panneau du tapis de course (visible quand on est dessus) -->
 <div id="tapisPanel">
   <div id="tapisTxt"></div>
@@ -32,19 +35,24 @@
     🥚 <b>Le but :</b> voler les œufs et échapper aux poursuiveurs ! Il y a 6 zones, chacune avec son poursuiveur.<br>
     🏃 Monte sur le <b>tapis de course</b> de ta base : ta vitesse augmente. 1 de vitesse = 1 niveau de vitesse. Plus tu es rapide, plus tu peux aller loin.<br>
     💰 Ramène les œufs dans ta base pour gagner des <b>LK</b>. Ils rapportent aussi des LK tout seuls. Quand ta base est pleine, l'œuf le plus nul part.<br>
-    ✨ Le <b>marchand</b> de ta base vend des auras lumineuses qui donnent de la vitesse.<br>
-    🎮 Flèches / ZQSD, ou glisse le doigt sur l'écran.
+    ✨ Le <b>marchand</b> de ta base vend des auras lumineuses qui donnent de la vitesse, et des <b>épées</b>.<br>
+    ⚔️ Avec une épée, frappe les poursuiveurs pour les étourdir.<br>
+    🎮 Flèches / ZQSD pour bouger, Espace pour frapper. Sur téléphone : glisse le doigt et appuie sur ⚔️.
   </div>
   <p><button id="bPlay" class="big">▶ Jouer</button></p>
   <div class="small">Dessins et idées : L, K et H</div>
 </div></div>
 
-<!-- Écran du marchand d'auras -->
+<!-- Écran du marchand : auras et épées -->
 <div class="overlay" id="shop"><div class="box">
   <button class="close" data-close>✖</button>
-  <h2>✨ Le marchand d'auras</h2>
-  <div class="small">Une aura lumineuse te donne de la vitesse en plus. Tu peux en porter une à la fois.</div>
+  <h2>🛒 Le marchand</h2>
+  <h3>✨ Auras lumineuses</h3>
+  <div class="small">Une aura te donne de la vitesse en plus. Tu peux en porter une à la fois.</div>
   <div class="grid" id="auraGrid"></div>
+  <h3>⚔️ Les épées de Léon</h3>
+  <div class="small">Frappe un poursuiveur (Espace ou bouton ⚔️) pour l'étourdir. Achète-les dans l'ordre, du LV1 au LV10.</div>
+  <div class="grid" id="swordGrid"></div>
 </div></div>
 
 <!-- Écran menu / collection -->

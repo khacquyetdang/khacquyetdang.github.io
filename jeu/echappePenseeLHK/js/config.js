@@ -65,3 +65,23 @@ export const zoneX = i => BASEW + i * ZW;
 export const TAPIS = { x: 70, y: 430, w: 330, h: 120 };
 export const SHOP = { x: 575, y: 470 };
 export const SPAWN = { x: 250, y: 360 };
+
+// Épées de Léon (vendues par le marchand, à acheter dans l'ordre)
+// Une épée étourdit les poursuiveurs proches : plus le niveau est haut, plus ça porte loin et longtemps.
+export const SWORDS = [
+  { k: 's1',  n: 'Épée de bois',                 price: 1 },
+  { k: 's2',  n: 'Poignard en glace',            price: 100 },
+  { k: 's3',  n: 'Épée son',                     price: 500 },
+  { k: 's4',  n: 'Épée vent',                    price: 1e3 },
+  { k: 's5',  n: 'Épée du tremblement',          price: 5e3 },
+  { k: 's6',  n: 'Épée lasso',                   price: 5e5 },
+  { k: 's7',  n: 'Le 3ᵉ sabre maudit',           price: 1e9 },
+  { k: 's8',  n: 'Sabre de l\'éclair',           price: 5e11 },
+  { k: 's9',  n: 'Katana du soleil',             price: 9.99e11 },
+  { k: 's10', n: 'Le glaive de feu et de rubis', price: 1e12 },
+];
+export const swordStats = lv => ({
+  range: 90 + lv * 14,         // portée du coup
+  stun: 0.8 + lv * 0.45,       // secondes où le poursuiveur est étourdi
+  cooldown: 1.2,               // secondes entre deux coups
+});

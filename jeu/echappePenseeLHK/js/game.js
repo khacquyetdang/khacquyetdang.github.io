@@ -1,8 +1,8 @@
 // Les règles du jeu, à chaque image
-import { ZONES, RAR, BASEW, WH, ZW, WORLDW, SLOTS, TAPIS, SHOP, zoneX, px, tapisGain } from './config.js';
+import { ZONES, RAR, BASEW, WH, ZW, WORLDW, SLOTS, TAPIS, SHOP, SWORDS, zoneX, px, tapisGain, swordStats } from './config.js';
 import { st, save, totalSpd, income } from './state.js';
 import { player, world, zoneOf, spawnEgg, burst, addFloat, resetPlayer, updateEffects } from './world.js';
-import { inputVec } from './input.js';
+import { inputVec, consumeAttack } from './input.js';
 import { fmt, rnd } from './utils.js';
 import { rarCol } from './render/sprites.js';
 import { toast } from './ui/toast.js';
@@ -94,9 +94,28 @@ function updateEggs(dt, now) {
   if (player.x < BASEW && player.carry.length) deposit();
 }
 
+// Coup d'épée : étourdit les poursuiveurs à portée
+let swordCd = 0;
+function updateSword(dt) {
+  swordCd -= dt;
+  player.swing = Math.max(0, (player.swing || 0) - dt);
+  if (!consumeAttack() || !st.sword || swordCd > 0) return;
+  const s = swordStats(st.sword);
+  swordCd = s.cooldown; player.swing = .3;
+  let hits = 0;
+  for (const c of world.chasers) {
+    if (Math.hypot(c.x - player.x, c.y - player.y) > s.range + c.size) continue;
+    c.stun = s.stun; c.chase = false; hits++;
+    burst(c.x, c.y, '#ffeb3b', 16);
+    addFloat(c.x, c.y - c.size - 20, '💫 Étourdi !', '#e65100', 1);
+  }
+  if (!hits) addFloat(player.x, player.y - 50, 'Raté !', '#757575', .7);
+}
+
 // Poursuiveurs : ils se promènent, et foncent sur toi s'ils te voient
 function updateChasers(dt, pz) {
   for (const c of world.chasers) {
+    if (c.stun > 0) { c.stun -= dt; continue; } // étourdi : ne bouge pas, n'attrape pas
     const z = ZONES[c.zi], dx = player.x - c.x, dy = player.y - c.y, d = Math.hypot(dx, dy);
     c.chase = pz === c.zi && player.inv <= 0 && d < (c.chase ? 520 : 260);
     let vx, vy, s;
@@ -123,6 +142,7 @@ export function update(dt, now) {
   const pz = zoneOf(player.x);
   warnOnZoneChange(pz);
   updateEggs(dt, now);
+  updateSword(dt);
   updateChasers(dt, pz);
   updateEffects(dt);
   hintT += dt;

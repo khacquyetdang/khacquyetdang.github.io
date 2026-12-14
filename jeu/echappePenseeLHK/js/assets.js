@@ -1,5 +1,5 @@
 // Charge les dessins des enfants (assets/)
-import { ZONES, AURAS, CUSTOM_EGGS } from './config.js';
+import { ZONES, AURAS, SWORDS, CUSTOM_EGGS } from './config.js';
 
 export const IMG = {};
 export const path = {};
@@ -17,4 +17,5 @@ export function loadAssets() {
     for (const e of z.eggs) if (!CUSTOM_EGGS.includes(e.k)) load(e.k, `assets/oeufs/${e.k}.png`);
   }
   for (const a of AURAS) load(a.k, `assets/auras/${a.k}.jpg`);
+  for (const s of SWORDS) load(s.k, `assets/epees/${s.k}.png`);
 }
