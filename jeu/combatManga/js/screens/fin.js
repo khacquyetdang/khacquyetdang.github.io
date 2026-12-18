@@ -14,7 +14,7 @@
   function victoire(c) {
     const e = J.etat, n = c.l.n, dernier = J.NIVEAUX.length;
     e.sauvegarde.wins++;
-    if (n < dernier && e.sauvegarde.un < n + 1) e.sauvegarde.un = n + 1;
+    if (e.sauvegarde.un < n + 1) e.sauvegarde.un = n + 1; // après le dernier niveau : un = 8 (héros secrets)
     J.enregistrer();
     if (n < dernier) e.niveau = n; // le bouton passe au niveau suivant
     J.sfx.victoire();

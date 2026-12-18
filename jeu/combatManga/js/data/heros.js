@@ -19,5 +19,10 @@
     {name:'Zap',title:'Guerrier des étoiles',desc:'Super attaque rapide',hp:100,atk:15,chg:36,heal:35,sup:'Météore géant',d:{skin:'#f6d1b1',hair:'#e9ecf5',hs:'short',top:'#2a5bd7',pants:'#1b2a6b',belt:'#3ee0d0',acc:['scarf','orb'],scarfC:'#3ee0d0',orbC:'#3ee0d0'}},
     {name:'Nova',title:'Super-héroïne',desc:'Soin très puissant',hp:105,atk:16,chg:25,heal:55,sup:'Éclair héroïque',d:{skin:'#c98d63',hair:'#1b1b2f',hs:'bob',top:'#7b2cbf',pants:'#7b2cbf',belt:'#ffd23f',acc:['cape','star'],capeC:'#ff4d5e'}},
     {name:'Nuagi',title:'Dragon des nuages',desc:'Bouclier géant',hp:110,atk:15,chg:30,heal:40,sup:'Souffle de tonnerre',blob:1,shield:.12},
+    // Héros secrets : il faut avoir débloqué le niveau indiqué (deblocage) pour les choisir
+    {name:'Tortue à sac',title:'Les mains tourbillon',desc:'1000 PV · attaque 300',hp:1000,atk:300,chg:25,heal:250,sup:'Mains tourbillon',img:'dessins/tortue-a-sac.png',by:1,deblocage:5},
+    {name:'Génie des clés',title:'Un gentil génie',desc:'1000 PV · attaque 400',hp:1000,atk:400,chg:25,heal:250,sup:'Clés magiques',img:'dessins/genie-des-cles.png',by:1,deblocage:6},
+    // deblocage:8 = il faut avoir GAGNÉ le niveau 7 (le dernier)
+    {name:'Fantôme à la canne à pêche',title:'La canne à pêche',desc:'2000 PV · attaque 600',hp:2000,atk:600,chg:25,heal:500,sup:'Grand coup de canne à pêche',img:'dessins/fantome-canne-a-peche.png',by:1,deblocage:8},
   ];
 })(window.Jeu);

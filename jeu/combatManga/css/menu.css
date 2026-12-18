@@ -20,3 +20,5 @@
 .note button{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:14px;padding:10px}
 @media(max-width:800px){.heroes{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.lvls{grid-template-columns:repeat(4,minmax(0,1fr))}.heroes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hc:disabled{filter:grayscale(1) brightness(.55);cursor:not-allowed;transform:none}
+.hc.secret:not(:disabled){background:linear-gradient(160deg,#4a2a8a,#241a55 60%);border-color:#ffd23f80}

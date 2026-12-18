@@ -4,9 +4,14 @@
 
   function afficher() {
     const e = J.etat;
-    $('heroes').innerHTML = J.HEROS.map((h, i) =>
-      `<button class="hc${i === e.heros ? ' on' : ''}" data-h="${i}">${J.svg(J.dessinHeros(h))}<b>${h.name}</b><i>${h.title}</i><small>${h.desc}</small></button>`
-    ).join('');
+    $('heroes').innerHTML = J.HEROS.map((h, i) => {
+      // un héros secret reste bloqué tant que son niveau n'est pas débloqué
+      const bloque = h.deblocage && e.sauvegarde.un < h.deblocage;
+      const dernier = J.NIVEAUX.length;
+      const info = !bloque ? h.desc
+        : h.deblocage > dernier ? `Gagne le niveau ${dernier} pour le débloquer` : `Débloqué au niveau ${h.deblocage}`;
+      return `<button class="hc${i === e.heros ? ' on' : ''}${h.deblocage ? ' secret' : ''}" data-h="${i}"${bloque ? ' disabled' : ''}>${J.svg(J.dessinHeros(h))}<b>${h.name}</b><i>${h.title}</i><small>${info}</small></button>`;
+    }).join('');
     $('lvls').innerHTML = J.NIVEAUX.map((l, i) => {
       const bloque = i + 1 > e.sauvegarde.un;
       return `<button class="lv${i === e.niveau ? ' on' : ''}" data-l="${i}" style="background:${l.col}"${bloque ? ' disabled' : ''}><span>${l.n}</span>${bloque ? 'Bloqué' : l.lab}</button>`;
@@ -31,7 +36,7 @@
       const b = ev.target.closest('[data-l]');
       if (b && !b.disabled) { J.etat.niveau = +b.dataset.l; J.son(520, .08); afficher(); }
     };
-    $('unlock').onclick = () => { J.etat.sauvegarde.un = J.NIVEAUX.length; J.enregistrer(); afficher(); };
+    $('unlock').onclick = () => { J.etat.sauvegarde.un = J.NIVEAUX.length + 1; J.enregistrer(); afficher(); };
     $('go').onclick = () => J.combat.demarrer();
   }
 
