@@ -9,6 +9,8 @@ import { initScreens, screenOpen } from './ui/screens.js';
 import { initTitleScreen } from './ui/titleScreen.js';
 import { initMenuScreen } from './ui/menuScreen.js';
 import { initTapisPanel } from './ui/tapisPanel.js';
+import { initInventory } from './ui/inventoryScreen.js';
+import { initPortalScreen } from './ui/portalScreen.js';
 import { refreshHud } from './ui/hud.js';
 import { updateToast } from './ui/toast.js';
 
@@ -21,6 +23,8 @@ initScreens();
 initTitleScreen();
 initMenuScreen();
 initTapisPanel();
+initInventory();
+initPortalScreen();
 refreshHud();
 
 let last = performance.now(), hudT = 0;

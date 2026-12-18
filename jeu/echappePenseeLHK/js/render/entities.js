@@ -1,7 +1,7 @@
 // Œufs, poursuiveurs, joueur (avec son aura) et effets
 import { ctx } from './canvas.js';
 import { drawSprite, drawEggIcon, rarCol } from './sprites.js';
-import { ZONES, SWORDS, PICKS, CHASER_HP, ROCK_HP, swordStats } from '../config.js';
+import { ZONES, PICKS, ROCK_HP, weapon } from '../config.js';
 import { st, auraDef } from '../state.js';
 import { player, world } from '../world.js';
 import { rnd } from '../utils.js';
@@ -20,7 +20,7 @@ export function drawEgg(e, now) {
 
 // Barre de vie (seulement quand il a été blessé)
 function drawHpBar(c, y) {
-  const max = CHASER_HP[c.zi];
+  const max = ZONES[c.zi].hp;
   if (c.hp >= max) return;
   const w = c.size * 1.6, bx = c.x - w / 2, by = y - c.size - 34;
   ctx.fillStyle = '#2b2140'; ctx.fillRect(bx - 2, by - 2, w + 4, 12);
@@ -105,9 +105,9 @@ function drawPick(x, y) {
 
 // L'épée dans la main, qui tourne pendant un coup
 function drawSword(x, y) {
-  const sw = SWORDS[st.sword - 1], f = player.face, swing = player.swing || 0;
+  const sw = weapon(st), f = player.face, swing = player.swing || 0;
   if (swing > 0) { // trace du coup
-    const r = swordStats(st.sword).range;
+    const r = sw.range;
     ctx.save(); ctx.globalAlpha = swing * 2; ctx.strokeStyle = '#fff'; ctx.lineWidth = 8;
     ctx.beginPath(); ctx.arc(x, y, r * .8, -1.2, 1.2); ctx.stroke();
     ctx.beginPath(); ctx.arc(x, y, r * .8, Math.PI - 1.2, Math.PI + 1.2); ctx.stroke(); ctx.restore();
@@ -127,11 +127,9 @@ export function drawPlayer(now) {
   ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.beginPath(); ctx.ellipse(x, player.y + 36, 26, 8, 0, 0, 7); ctx.fill();
   ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2b2140'; ctx.lineWidth = 4;
   ctx.beginPath(); ctx.arc(x, y, 34, 0, 7); ctx.fill(); ctx.stroke();
-  // le petit voleur masqué
-  ctx.fillStyle = '#2b2140'; ctx.fillRect(x - 24, y - 12, 48, 10);
-  ctx.beginPath(); ctx.arc(x - 10, y - 7, 3, 0, 7); ctx.arc(x + 10, y - 7, 3, 0, 7); ctx.fillStyle = '#fff'; ctx.fill();
-  ctx.beginPath(); ctx.arc(x, y + 6, 10, .2, Math.PI - .2); ctx.stroke();
-  if (st.sword) drawSword(x, y);
+  // le skin choisi (dessins de Kaname)
+  ctx.save(); ctx.translate(x, y); ctx.scale(player.face, 1); drawSprite('skin_' + st.skin, 0, 0, 64); ctx.restore();
+  if (weapon(st)) drawSword(x, y);
   if (st.pick) drawPick(x, y);
   for (const d of player.carry) { // l'œuf porté au-dessus de la tête
     const ey = y - 58 + Math.sin(now * 6) * 3;

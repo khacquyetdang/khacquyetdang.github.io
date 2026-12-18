@@ -31,7 +31,7 @@ export function draw(now) {
   ctx.setTransform(DPR * SC, 0, 0, DPR * SC, DPR * (-cx * SC + sk), DPR * (-cy * SC));
 
   drawBase(now);
-  drawZones();
+  drawZones(now);
   for (const r of world.rocks) drawRock(r);
   for (const e of world.eggs) drawEgg(e, now);
   for (const c of world.chasers) drawChaser(c, now);

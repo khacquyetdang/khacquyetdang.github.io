@@ -4,22 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Échappe aux pensées de LKH</title>
-<meta name="claude:search" content="Jeu d'arcade pour enfants vu du dessus : on vole des œufs dans six zones gardées par des poursuiveurs dessinés au crayon, puis on les ramène à sa base pour gagner des LK. On s'entraîne sur un tapis de course pour gagner de la vitesse et on achète des auras lumineuses chez le marchand. Ressemble aux jeux de collection et de vitesse type Roblox.">
+<meta name="claude:search" content="Jeu d'arcade pour enfants vu du dessus, en deux mondes : on vole des œufs dans six zones gardées par des poursuiveurs dessinés au crayon, puis on les ramène à sa base pour gagner des LK. On s'entraîne sur un tapis de course, on achète des auras, des épées et des pioches, on choisit un skin, et un portail mène au Monde 2 où l'on tue des monstres pour des jetons. Ressemble aux jeux de collection et de vitesse type Roblox.">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <!-- Écran de jeu -->
 <canvas id="c"></canvas>
 
-<!-- HUD : argent, vitesse, revenus -->
+<!-- HUD : argent, vitesse, revenus, boutons -->
 <div id="hud">
   <div class="pill"><div id="money">0 LK</div><div id="spd">⚡ 0</div><div id="rate">+0 LK/s</div></div>
-  <div id="btns"><button id="bMenu">☰</button></div>
+  <div id="btns">
+    <button id="bSpd" title="Ranger ou remettre ta vitesse">⚡ Ranger</button>
+    <button id="bInv" title="Inventaire">🎒</button>
+    <button id="bMenu" title="Menu">☰</button>
+  </div>
 </div>
 <div id="toast"></div>
 
-<!-- Bouton pour frapper avec l'épée (tactile) -->
-<button id="bAttack" aria-label="Frapper avec l'épée">⚔️<span class="kbd">Espace · clic</span></button>
+<!-- Boutons d'action (surtout pour le tactile) -->
+<button id="bAttack" aria-label="Frapper">⚔️<span class="kbd">Espace · clic</span></button>
+<button id="bDrop">↩️ Relâcher <span class="kbd">R</span></button>
 
 <!-- Panneau du tapis de course (visible quand on est dessus) -->
 <div id="tapisPanel">
@@ -30,15 +35,19 @@
 <!-- Écran titre / règles -->
 <div class="overlay show" id="title"><div class="box">
   <h1>Échappe aux pensées<br>de LKH</h1>
+  <div class="small" id="worldLine"></div>
   <div class="parade" id="parade"></div>
   <div class="rules">
-    🥚 <b>Le but :</b> voler les œufs et échapper aux poursuiveurs ! Il y a 6 zones, chacune avec son poursuiveur.<br>
-    🏃 Monte sur le <b>tapis de course</b> de ta base : ta vitesse augmente. 1 de vitesse = 1 niveau de vitesse. Plus tu es rapide, plus tu peux aller loin.<br>
-    💰 Ramène les œufs dans ta base pour gagner des <b>LK</b>. Ils rapportent aussi des LK tout seuls. Quand ta base est pleine, l'œuf le plus nul part.<br>
-    ✨ Le <b>marchand</b> de ta base vend des auras lumineuses qui donnent de la vitesse, et des <b>épées</b>.<br>
-    ⚔️ Avec une épée, frappe les poursuiveurs pour les repousser et les étourdir. Les épées les plus fortes peuvent les mettre KO.<br>
-    ⛏️ Avec une pioche, casse les rochers des zones pour gagner des LK.<br>
-    🎮 Ordinateur : flèches / ZQSD pour bouger, <b>clic</b> ou <b>Espace</b> (ou E, F, Entrée) pour frapper.<br>
+    🥚 <b>Le but :</b> voler les œufs et échapper aux poursuiveurs ! Il y a 6 zones, avec 2 poursuiveurs dans chacune.<br>
+    🏃 Monte sur le <b>tapis de course</b> : il te donne de la vitesse (1 par seconde au niveau 1, puis le double à chaque niveau). Plus tu es rapide, plus tu peux aller loin.<br>
+    💰 Ramène les œufs dans ta base pour gagner des <b>LK</b>. Ils rapportent aussi des LK tout seuls. Base pleine : l'œuf le plus nul part. Tu peux agrandir l'étagère.<br>
+    ↩️ Un œuf ne te plaît pas ? <b>Relâche-le</b> (R) : il retourne à sa place.<br>
+    🎒 L'<b>inventaire</b> a 10 cases : tu peux y ranger les œufs de ta base, les remettre, ou les jeter à la poubelle.<br>
+    🛒 Le <b>marchand</b> de ta base vend des auras, des épées et des pioches.<br>
+    ⚔️ Avec une épée, frappe les poursuiveurs pour les repousser, les étourdir, et même les mettre KO.<br>
+    ⛏️ Avec une pioche, casse les rochers pour gagner des LK.<br>
+    🌀 Dans la zone 6, un bouton ouvre un <b>portail vers le Monde 2</b>… mais il lui faut un œuf de rareté i.<br>
+    🎮 Ordinateur : flèches / ZQSD pour bouger, <b>clic</b> ou <b>Espace</b> pour frapper.<br>
     📱 Téléphone : glisse le doigt pour bouger, appuie sur ⚔️ pour frapper.
   </div>
   <p><button id="bPlay" class="big">▶ Jouer</button></p>
@@ -46,26 +55,60 @@
   <div class="small">Dessins et idées : L, K et H</div>
 </div></div>
 
-<!-- Écran du marchand : auras et épées -->
+<!-- Écran du marchand -->
 <div class="overlay" id="shop"><div class="box">
   <button class="close" data-close>✖</button>
   <h2>🛒 Le marchand</h2>
-  <h3>✨ Auras lumineuses</h3>
-  <div class="small">Une aura te donne de la vitesse en plus. Tu peux en porter une à la fois.</div>
-  <div class="grid" id="auraGrid"></div>
-  <h3>⚔️ Les épées de Léon</h3>
-  <div class="small">Frappe un poursuiveur (clic, Espace, E, F ou bouton ⚔️) : il est repoussé et étourdi. À partir du LV4, les épées font des dégâts : vide sa barre de vie et il est KO pendant 10 s. Achète-les dans l'ordre, du LV1 au LV10.</div>
-  <div class="grid" id="swordGrid"></div>
-  <h3>⛏️ Les pioches de Léon</h3>
-  <div class="small">Approche-toi d'un rocher dans une zone et frappe (clic, Espace ou ⚔️) pour le casser : il donne des LK. Achète-les dans l'ordre.</div>
-  <div class="grid" id="pickGrid"></div>
+  <div class="small" id="shopWallet"></div>
+  <section id="secAura">
+    <h3>✨ Auras lumineuses</h3>
+    <div class="small">Une aura te donne de la vitesse en plus. Tu peux en porter une à la fois, et la retirer.</div>
+    <div class="grid" id="auraGrid"></div>
+  </section>
+  <section id="secSword">
+    <h3>⚔️ Les épées de Léon</h3>
+    <div class="small">Frappe un poursuiveur : il est repoussé et étourdi. À partir du LV4, les épées font des dégâts. Achète-les dans l'ordre.</div>
+    <div class="grid" id="swordGrid"></div>
+  </section>
+  <section id="secPick">
+    <h3>⛏️ Les pioches de Léon</h3>
+    <div class="small">Approche-toi d'un rocher et frappe pour le casser : il donne des LK. Achète-les dans l'ordre.</div>
+    <div class="grid" id="pickGrid"></div>
+  </section>
+  <section id="secKsword">
+    <h3>⚔️ Les épées de Kaname</h3>
+    <div class="small">Tue les monstres pour gagner des jetons 🪙, et achète de meilleures épées avec.</div>
+    <div class="grid" id="kswordGrid"></div>
+  </section>
 </div></div>
 
-<!-- Écran menu / collection -->
+<!-- Écran inventaire -->
+<div class="overlay" id="inv"><div class="box">
+  <button class="close" data-close>✖</button>
+  <h2>🎒 Inventaire</h2>
+  <h3 id="invBagTitle"></h3>
+  <div class="eggs" id="invBag"></div>
+  <h3 id="invBaseTitle"></h3>
+  <p><button id="bShelf">Agrandir l'étagère</button></p>
+  <div class="eggs" id="invBase"></div>
+</div></div>
+
+<!-- Écran du portail -->
+<div class="overlay" id="portal"><div class="box center">
+  <h2>🌀 Le portail du Monde 2</h2>
+  <p>Si tu passes le portail, tu arrives dans le <b>Monde 2</b>… mais tu <b>perds tout</b> : les œufs de ta base et de ton inventaire, tes LK, ta vitesse, ton aura, tes épées et pioches, et le tapis de course revient au niveau 1.</p>
+  <p>Tu gardes ton skin et ta collection.</p>
+  <p><button id="bPortalGo" class="big">🌀 J'y vais !</button> <button id="bPortalNo">Pas encore</button></p>
+</div></div>
+
+<!-- Écran menu : skins, collection -->
 <div class="overlay" id="menu"><div class="box">
   <button class="close" data-close>✖</button>
   <h2>☰ Menu</h2>
   <div class="small" id="menuSave"></div>
+  <h3>😎 Skins gratuits</h3>
+  <div class="small">Ils sont tous pareils, sans pouvoir particulier. Choisis celui que tu préfères !</div>
+  <div class="skins" id="skinGrid"></div>
   <div class="rules" id="collection"></div>
   <p><button id="bHelp">❓ Les règles</button> <button id="bReset" class="danger">🗑 Recommencer à zéro</button></p>
 </div></div>

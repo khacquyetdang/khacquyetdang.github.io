@@ -4,25 +4,30 @@
 const keys = {};
 let joy = null;
 
-let attackAsked = false;
+//  - relâcher l'œuf porté : R, ou bouton « Relâcher »
+let attackAsked = false, dropAsked = false;
 const ATTACK_KEYS = [' ', 'e', 'f', 'enter'];
 
 export const getJoy = () => joy;
 export function consumeAttack() { const a = attackAsked; attackAsked = false; return a; }
+export function consumeDrop() { const a = dropAsked; dropAsked = false; return a; }
 export const clearJoy = () => { joy = null; };
 
 export function initInput(cv) {
   addEventListener('keydown', e => {
     const k = e.key.toLowerCase();
     keys[k] = true;
+    if (document.querySelector('.overlay.show')) return; // pas d'attaque derrière un écran ouvert
     if (ATTACK_KEYS.includes(k)) {
       e.preventDefault(); // évite que Espace / Entrée « clique » sur un bouton
       if (!e.repeat) attackAsked = true;
     }
+    if (k === 'r' && !e.repeat) dropAsked = true;
     if (e.key.startsWith('Arrow')) e.preventDefault();
   });
   addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
   document.getElementById('bAttack').addEventListener('pointerdown', e => { e.preventDefault(); attackAsked = true; });
+  document.getElementById('bDrop').addEventListener('pointerdown', e => { e.preventDefault(); dropAsked = true; });
   cv.addEventListener('pointerdown', e => {
     if (e.pointerType === 'mouse') { attackAsked = true; return; } // ordinateur : un clic = un coup
     joy = { id: e.pointerId, ox: e.clientX, oy: e.clientY, dx: 0, dy: 0 };

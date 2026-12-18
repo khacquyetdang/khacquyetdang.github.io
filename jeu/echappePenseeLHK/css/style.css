@@ -65,3 +65,28 @@ button.danger { background: #ff8a80; }
 .card.cur { background: #d8f7c9; }
 
 @media (prefers-reduced-motion: reduce) { .parade img { animation: none; } }
+
+/* ---------- Relâcher, boutons du HUD ---------- */
+#btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+#bDrop { position: fixed; left: 18px; bottom: 46px; z-index: 4; display: none; background: #b2dfdb; }
+#bDrop .kbd { display: none; }
+@media (pointer: fine) { #bDrop .kbd { display: inline; font-size: 11px; opacity: .7; } }
+
+/* ---------- Inventaire ---------- */
+.eggs { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.egg { background: #fff; border: 3px solid #2b2140; border-radius: 14px; padding: 6px; text-align: center; font-size: 13px; }
+.egg img { height: 48px; max-width: 100%; object-fit: contain; }
+.egg .noimg { font-size: 34px; }
+.egg .n { font-weight: bold; }
+.egg .r { font-size: 11px; opacity: .8; margin-bottom: 4px; }
+.egg button { font-size: 12px; padding: 4px 8px; margin: 2px; }
+.egg.empty { border-style: dashed; opacity: .45; display: flex; align-items: center; justify-content: center; min-height: 90px; }
+
+/* ---------- Skins ---------- */
+.skins { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.skin { background: #fff; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px; font-size: 12px; }
+.skin img { height: 56px; }
+.skin.cur { background: #d8f7c9; }
+
+.box.center { text-align: center; }
+.rules h4 { margin: 10px 0 4px; }
