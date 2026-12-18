@@ -89,6 +89,20 @@ export const swordStats = lv => ({
   cooldown: 1.2,               // secondes entre deux coups
 });
 
+// Pioches de Léon (vendues par le marchand, à acheter dans l'ordre)
+// Une pioche casse les rochers des zones, qui donnent des LK. power = coups enlevés au rocher à chaque frappe.
+export const PICKS = [
+  { k: 'p1', n: 'Pioche en métal',     price: 1,    power: 1 },
+  { k: 'p2', n: 'Pioche en eau',       price: 100,  power: 2 },
+  { k: 'p3', n: 'Pioche de diamant',   price: 1e3,  power: 4 },
+  { k: 'p4', n: 'Pioche draconique',   price: 1e12, power: 12 },
+];
+// Rochers : solidité par zone (1 à 6), combien par zone, temps avant qu'un rocher repousse
+export const ROCK_HP = [3, 4, 6, 8, 10, 12];
+export const ROCKS_PER_ZONE = 4;
+export const ROCK_RESPAWN = 20;
+export const rockReward = zi => ZONES[zi].eggs[0].v * 5; // 5 fois le prix de l'œuf commun de la zone
+
 // Points de vie des poursuiveurs (zone 1 à 6) et temps avant qu'un poursuiveur KO revienne
 export const CHASER_HP = [3, 4, 5, 6, 8, 10];
 export const RESPAWN = 10;

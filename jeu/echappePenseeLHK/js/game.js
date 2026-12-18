@@ -1,5 +1,5 @@
 // Les règles du jeu, à chaque image
-import { ZONES, RAR, BASEW, WH, ZW, WORLDW, SLOTS, TAPIS, SHOP, CHASER_HP, RESPAWN, zoneX, px, tapisGain, swordStats } from './config.js';
+import { ZONES, RAR, BASEW, WH, ZW, WORLDW, SLOTS, TAPIS, SHOP, CHASER_HP, RESPAWN, PICKS, ROCK_HP, ROCK_RESPAWN, rockReward, zoneX, px, tapisGain, swordStats } from './config.js';
 import { st, save, totalSpd, income } from './state.js';
 import { player, world, zoneOf, spawnEgg, burst, addFloat, resetPlayer, updateEffects } from './world.js';
 import { inputVec, consumeAttack } from './input.js';
@@ -94,12 +94,16 @@ function updateEggs(dt, now) {
   if (player.x < BASEW && player.carry.length) deposit();
 }
 
-// Coup d'épée : étourdit les poursuiveurs à portée
-let swordCd = 0;
+// Bouton d'attaque : la pioche casse les rochers proches, l'épée frappe les poursuiveurs
+let swordCd = 0, mineCd = 0;
+const MINE_RANGE = 95;
 function updateSword(dt) {
-  swordCd -= dt;
+  swordCd -= dt; mineCd -= dt;
   player.swing = Math.max(0, (player.swing || 0) - dt);
-  if (!consumeAttack() || !st.sword || swordCd > 0) return;
+  player.dig = Math.max(0, (player.dig || 0) - dt);
+  if (!consumeAttack()) return;
+  const mined = mine();
+  if (!st.sword || swordCd > 0) { if (!mined && !st.sword && !nearRock()) addFloat(player.x, player.y - 50, 'Achète une épée ou une pioche !', '#757575', 1); return; }
   const s = swordStats(st.sword);
   swordCd = s.cooldown; player.swing = .3;
   let hits = 0;
@@ -120,7 +124,39 @@ function updateSword(dt) {
       addFloat(c.x, c.y - c.size - 20, '💫 Étourdi !', '#e65100', 1);
     }
   }
-  if (!hits) addFloat(player.x, player.y - 50, 'Raté !', '#757575', .7);
+  if (!hits && !mined) addFloat(player.x, player.y - 50, 'Raté !', '#757575', .7);
+}
+
+// ---------- Rochers et pioche ----------
+const nearRock = () => world.rocks.find(r => !r.dead && Math.hypot(r.x - player.x, r.y - player.y) < MINE_RANGE);
+
+function mine() {
+  const r = nearRock();
+  if (!r) return false;
+  if (!st.pick) { addFloat(r.x, r.y - 50, '⛏️ Il te faut une pioche !', '#757575', 1); return true; }
+  if (mineCd > 0) return true;
+  mineCd = .35; player.dig = .25;
+  const p = PICKS[st.pick - 1];
+  r.hp -= p.power; r.shake = .2;
+  burst(r.x, r.y, '#9e9e9e', 10);
+  if (r.hp <= 0) breakRock(r);
+  else addFloat(r.x, r.y - 50, '⛏️ ' + Math.max(0, r.hp) + ' / ' + ROCK_HP[r.zi], '#5d4037', .6);
+  return true;
+}
+
+function breakRock(r) {
+  const gain = rockReward(r.zi);
+  st.money += gain; save();
+  r.dead = ROCK_RESPAWN;
+  burst(r.x, r.y, '#ffd54f', 30); world.shake = .15;
+  addFloat(r.x, r.y - 40, '💎 +' + fmt(gain) + ' LK', '#2e7d32', 1.6);
+}
+
+function updateRocks(dt) {
+  for (const r of world.rocks) {
+    r.shake = Math.max(0, r.shake - dt);
+    if (r.dead > 0) { r.dead -= dt; if (r.dead <= 0) { r.hp = ROCK_HP[r.zi]; burst(r.x, r.y, '#bdbdbd', 12); } }
+  }
 }
 
 // Poursuiveur KO : il disparaît puis revient plus tard, loin de toi
@@ -178,6 +214,7 @@ export function update(dt, now) {
   warnOnZoneChange(pz);
   updateEggs(dt, now);
   updateSword(dt);
+  updateRocks(dt);
   updateChasers(dt, pz);
   updateEffects(dt);
   hintT += dt;

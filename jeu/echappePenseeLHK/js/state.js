@@ -3,8 +3,8 @@
 import { AURAS, PASSIVE } from './config.js';
 
 const KEY = 'lkh2-save';
-// sword = niveau de la meilleure épée achetée (0 = pas d'épée)
-const fresh = () => ({ money: 0, spd: 0, lvl: 1, auras: [], aura: null, sword: 0, slots: [], seen: {} });
+// sword / pick = niveau de la meilleure épée / pioche achetée (0 = aucune)
+const fresh = () => ({ money: 0, spd: 0, lvl: 1, auras: [], aura: null, sword: 0, pick: 0, slots: [], seen: {} });
 
 export const st = fresh();
 export const saveInfo = { ok: true, resumed: false, last: 0 }; // ok = le navigateur accepte la sauvegarde

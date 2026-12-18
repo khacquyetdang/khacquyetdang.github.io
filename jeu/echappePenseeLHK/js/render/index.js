@@ -2,7 +2,7 @@
 import { ctx, view } from './canvas.js';
 import { drawBase } from './base.js';
 import { drawZones, drawMinimap } from './zones.js';
-import { drawEgg, drawChaser, drawPlayer, drawEffects } from './entities.js';
+import { drawEgg, drawChaser, drawPlayer, drawEffects, drawRock } from './entities.js';
 import { WORLDW, WH } from '../config.js';
 import { player, world } from '../world.js';
 import { getJoy } from '../input.js';
@@ -32,6 +32,7 @@ export function draw(now) {
 
   drawBase(now);
   drawZones();
+  for (const r of world.rocks) drawRock(r);
   for (const e of world.eggs) drawEgg(e, now);
   for (const c of world.chasers) drawChaser(c, now);
   drawPlayer(now);

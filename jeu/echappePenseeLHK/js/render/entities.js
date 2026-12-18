@@ -1,7 +1,7 @@
 // Œufs, poursuiveurs, joueur (avec son aura) et effets
 import { ctx } from './canvas.js';
 import { drawSprite, drawEggIcon, rarCol } from './sprites.js';
-import { ZONES, SWORDS, CHASER_HP, swordStats } from '../config.js';
+import { ZONES, SWORDS, PICKS, CHASER_HP, ROCK_HP, swordStats } from '../config.js';
 import { st, auraDef } from '../state.js';
 import { player, world } from '../world.js';
 import { rnd } from '../utils.js';
@@ -68,6 +68,41 @@ function drawAura(x, y, now) {
   ctx.restore();
 }
 
+// Rocher à casser avec la pioche (cristaux de la couleur de la zone, fissures quand il s'abîme)
+const CRYSTAL = ['#66bb6a', '#ffa726', '#ec407a', '#5c6bc0', '#8d6e63', '#b388ff'];
+export function drawRock(r) {
+  if (r.dead > 0) return;
+  const x = r.x + (r.shake > 0 ? rnd(-3, 3) : 0), y = r.y;
+  ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.beginPath(); ctx.ellipse(x, y + 26, 40, 9, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#9e9e9e'; ctx.strokeStyle = '#2b2140'; ctx.lineWidth = 4;
+  ctx.beginPath();
+  [[-42, 24], [-36, -8], [-14, -30], [16, -28], [40, -4], [44, 24]].forEach(([dx, dy], i) => i ? ctx.lineTo(x + dx, y + dy) : ctx.moveTo(x + dx, y + dy));
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = CRYSTAL[r.zi];
+  for (const [dx, dy, h] of [[-16, -6, 18], [4, -14, 24], [22, -2, 16]]) {
+    ctx.beginPath(); ctx.moveTo(x + dx - 6, y + dy + 8); ctx.lineTo(x + dx, y + dy - h); ctx.lineTo(x + dx + 6, y + dy + 8); ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
+  const dmg = 1 - r.hp / ROCK_HP[r.zi]; // fissures
+  if (dmg > 0) {
+    ctx.strokeStyle = '#2b2140'; ctx.lineWidth = 2.5; ctx.beginPath();
+    ctx.moveTo(x - 30, y + 18); ctx.lineTo(x - 18, y + 6); ctx.lineTo(x - 22, y - 6);
+    if (dmg > .4) { ctx.moveTo(x + 30, y + 20); ctx.lineTo(x + 18, y + 4); ctx.lineTo(x + 26, y - 10); }
+    if (dmg > .7) { ctx.moveTo(x - 4, y + 22); ctx.lineTo(x + 2, y + 8); ctx.lineTo(x - 6, y - 2); }
+    ctx.stroke();
+  }
+}
+
+// La pioche dans l'autre main, qui creuse pendant un coup
+function drawPick(x, y) {
+  const p = PICKS[st.pick - 1], f = -player.face, dig = player.dig || 0;
+  ctx.save();
+  ctx.translate(x + f * 36, y + 6);
+  ctx.scale(f, 1);
+  ctx.rotate(dig > 0 ? 1.2 - dig * 4 : 0.2);
+  drawSprite(p.k, 0, -16, 50);
+  ctx.restore();
+}
+
 // L'épée dans la main, qui tourne pendant un coup
 function drawSword(x, y) {
   const sw = SWORDS[st.sword - 1], f = player.face, swing = player.swing || 0;
@@ -97,6 +132,7 @@ export function drawPlayer(now) {
   ctx.beginPath(); ctx.arc(x - 10, y - 7, 3, 0, 7); ctx.arc(x + 10, y - 7, 3, 0, 7); ctx.fillStyle = '#fff'; ctx.fill();
   ctx.beginPath(); ctx.arc(x, y + 6, 10, .2, Math.PI - .2); ctx.stroke();
   if (st.sword) drawSword(x, y);
+  if (st.pick) drawPick(x, y);
   for (const d of player.carry) { // l'œuf porté au-dessus de la tête
     const ey = y - 58 + Math.sin(now * 6) * 3;
     ctx.fillStyle = '#fff'; ctx.strokeStyle = rarCol(d.r, now); ctx.lineWidth = 3;

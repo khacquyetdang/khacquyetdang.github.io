@@ -1,6 +1,6 @@
 // Écran du marchand : auras lumineuses et épées
 import { $, fmt } from '../utils.js';
-import { AURAS, SWORDS, swordStats } from '../config.js';
+import { AURAS, SWORDS, PICKS, swordStats } from '../config.js';
 import { path } from '../assets.js';
 import { st, save } from '../state.js';
 import { openScreen } from './screens.js';
@@ -56,13 +56,31 @@ function buySword(s, lv) {
   done();
 }
 
+// ---------- Pioches (à acheter dans l'ordre) ----------
+function pickCard(p, i) {
+  const lv = i + 1;
+  const info = 'LV' + lv + ' · ⛏️ ' + p.power + ' coup' + (p.power > 1 ? 's' : '') + ' de pioche par frappe';
+  const b = st.pick >= lv ? button(st.pick === lv ? '✔ En main' : '✔ Achetée', true)
+    : st.pick === lv - 1 ? button(fmt(p.price) + ' LK', st.money < p.price, () => buyPick(p, lv))
+    : button('🔒 LV' + (lv - 1) + ' d\'abord', true);
+  return card(path[p.k], p.n, info, st.pick === lv, b);
+}
+
+function buyPick(p, lv) {
+  if (st.money < p.price || st.pick !== lv - 1) return;
+  st.money -= p.price; st.pick = lv;
+  toast('⛏️ ' + p.n + ' !<br>Va casser les rochers des zones');
+  done();
+}
+
 function done() { save(); render(); refreshHud(); }
 
 function render() {
-  const auras = $('auraGrid'), swords = $('swordGrid');
-  auras.innerHTML = ''; swords.innerHTML = '';
-  AURAS.forEach(a => auras.appendChild(auraCard(a)));
-  SWORDS.forEach((s, i) => swords.appendChild(swordCard(s, i)));
+  const grids = { aura: $('auraGrid'), sword: $('swordGrid'), pick: $('pickGrid') };
+  for (const g of Object.values(grids)) g.innerHTML = '';
+  AURAS.forEach(a => grids.aura.appendChild(auraCard(a)));
+  SWORDS.forEach((s, i) => grids.sword.appendChild(swordCard(s, i)));
+  PICKS.forEach((p, i) => grids.pick.appendChild(pickCard(p, i)));
 }
 
 export function openShop() { render(); openScreen('shop'); }

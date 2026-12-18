@@ -1,9 +1,9 @@
 // Le monde : joueur, œufs, poursuiveurs, effets
-import { ZONES, RAR, BASEW, ZW, WH, zoneX, SPAWN, CHASER_HP } from './config.js';
+import { ZONES, RAR, BASEW, ZW, WH, zoneX, SPAWN, CHASER_HP, ROCK_HP, ROCKS_PER_ZONE } from './config.js';
 import { rnd } from './utils.js';
 
 export const player = { x: SPAWN.x, y: SPAWN.y, carry: [], inv: 0, face: 1, bob: 0 };
-export const world = { eggs: [], chasers: [], parts: [], floats: [], shake: 0 };
+export const world = { eggs: [], chasers: [], rocks: [], parts: [], floats: [], shake: 0 };
 
 // Décor (taches d'herbe, étoiles...)
 export const deco = ZONES.map((z, i) => Array.from({ length: 40 }, () => ({
@@ -26,6 +26,10 @@ export function spawnEgg(zi) {
 export function initWorld() {
   ZONES.forEach((z, i) => {
     for (let j = 0; j < 7; j++) spawnEgg(i);
+    for (let j = 0; j < ROCKS_PER_ZONE; j++) world.rocks.push({
+      zi: i, x: zoneX(i) + 160 + j * (ZW - 260) / (ROCKS_PER_ZONE - 1) + rnd(-40, 40), y: rnd(130, WH - 90),
+      hp: ROCK_HP[i], dead: 0, shake: 0,
+    });
     for (let j = 0; j < 3; j++) world.chasers.push({
       zi: i, x: zoneX(i) + rnd(300, ZW - 80), y: rnd(100, WH - 80),
       a: Math.random() * 7, t: 0, chase: false, face: 1, size: 40 + i * 4,
